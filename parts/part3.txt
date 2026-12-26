@@ -1,9 +1,0 @@
-
-exit /b
-
-:exit
-cls
-cd %firstDirectory% >nul
-
-:: process watcher starts here
-
