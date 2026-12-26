@@ -1,0 +1,17 @@
+cd /d C:\Riot Games\Riot Client\
+cls
+echo.
+tasklist /fi "imagename eq VALORANT-Win64-Shipping.exe" 2>NUL | find /i /n "VALORANT-Win64-Shipping.exe">NUL
+if "%ERRORLEVEL%"=="0" (
+    echo VALORANT is already running.
+) else (
+    echo Launching VALORANT...
+    taskkill /f /im RiotClientServices.exe >nul
+    start RiotClientServices.exe --launch-product=valorant --launch-patchline=live >nul
+)
+goto exit
+
+:exit
+echo Closing...
+timeout /t 1 >nul
+exit
